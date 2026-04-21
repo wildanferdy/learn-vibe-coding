@@ -1,12 +1,9 @@
 import { Elysia } from 'elysia';
+import { usersRoutes } from './routes/users-routes';
 
 const app = new Elysia()
   .get('/', () => 'Hello World')
-  .get('/users', () => {
-    return [
-      { id: 1, name: 'John Doe', email: 'john@example.com' }
-    ];
-  })
+  .use(usersRoutes)
   .listen(process.env.PORT || 3000);
 
 console.log(
